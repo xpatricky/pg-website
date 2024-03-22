@@ -19,7 +19,7 @@ avatarURL = "/images/patrickglosowitz.png"
 AvatarAltText = "Patrick Glosowitz"
 avatarSize = "size-m"
 
-info = ["Hej :wave: I'm Patrick!", "Feel free to contact me via my socials:"]
+info = ["Hej &#x1f44b; I'm Patrick!", "Feel free to contact me via my socials:"]
 description = "Feel free to contact me via my socials."
 
 [[params.social]]
