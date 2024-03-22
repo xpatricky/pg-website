@@ -1,5 +1,5 @@
 {{ define "title" }}
-  {{ .Title }} · {{ .Site.Title }}
+  {{ .Title | emojify }} · {{ .Site.Title }}
 {{ end }}
 {{ define "content" }}
   {{ partial "page.html" . }}

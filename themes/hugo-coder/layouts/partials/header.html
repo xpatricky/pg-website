@@ -2,7 +2,7 @@
   <section class="container">
     {{ with .Site }}
     <a class="navigation-title" href="{{ absLangURL "" }}">
-      {{ .Title }}
+      {{ .Title | emojify }}
     </a>
     {{ end }}
     {{ if or .Site.Menus.main .Site.IsMultiLingual }}
