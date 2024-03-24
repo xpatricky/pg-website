@@ -10615,10 +10615,10 @@ figure {
     margin: 0; }
 
 .avatar img {
-  width: auto;
-  height: 30rem;
+  width: 25rem;
+  height: auto;
   border-radius: 50%;
-  object-fit: cover; }
+  padding: 0px; }
   @media only screen and (max-width: 768px) {
     .avatar img {
       width: 10rem; } }
