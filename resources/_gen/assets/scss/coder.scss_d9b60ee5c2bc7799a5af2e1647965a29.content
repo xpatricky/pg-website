@@ -10615,8 +10615,8 @@ figure {
     margin: 0; }
 
 .avatar img {
-  width: 25rem;
-  height: 25rem;
+  width: auto;
+  height: 30rem;
   border-radius: 50%;
   object-fit: cover; }
   @media only screen and (max-width: 768px) {
