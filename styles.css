@@ -14,10 +14,6 @@
 
 html, body { margin: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
 body {
   background: var(--bg);
   color: var(--ink);
@@ -151,6 +147,7 @@ h1 {
 /* Footer */
 .footer { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.footer a[aria-current="page"] { color: var(--ink); }
 .footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* Startbildschirm */
@@ -161,16 +158,15 @@ h1 {
   flex-direction: column;
 }
 
-/* Impressum */
+/* Impressum & Datenschutz (eigene Seiten) */
 .legal {
-  min-height: 100vh;
-  min-height: 100svh;
+  flex: 1 0 auto;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 72px 32px 64px;
 }
-.legal .top {
+.legal .back {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -181,8 +177,8 @@ h1 {
   font-size: 16px;
   transition: background .15s ease, color .15s ease;
 }
-.legal .top:hover,
-.legal .top:focus-visible { background: var(--ink); color: var(--bg); }
+.legal .back:hover,
+.legal .back:focus-visible { background: var(--ink); color: var(--bg); }
 .legal-title {
   margin: 40px 0 40px;
   font-family: var(--font-display);
@@ -199,7 +195,6 @@ h1 {
   .legal { padding: 48px 24px 48px; }
 }
 
-.legal + .legal { border-top: 1px solid var(--line); }
 .legal .legal-date { margin-top: 32px; font-size: 14px; color: var(--subtle); }
 .footer { gap: 8px 10px; }
 .footer > * + *::before { content: "·"; content: "·" / ""; margin-right: 10px; color: var(--subtle); }
