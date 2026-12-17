@@ -1,0 +1,198 @@
+:root {
+  --bg: #ede3d1;
+  --ink: #161616;
+  --muted: #4a4741;
+  --subtle: #5a5750;
+  --line: #cdbfa6;
+  --slot: #e0d3bc;
+  --accent: #c2551a;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.card {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: max(72px, 21vh) 32px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-end;
+  gap: 56px;
+}
+
+.identity {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.portrait {
+  margin: 0;
+  width: 160px;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--slot);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 80px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.dot { color: var(--accent); }
+
+.text p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.links {
+  flex: 0 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink);
+}
+
+.links a {
+  height: 39.6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.links a span { transition: transform .15s ease; }
+.links a:hover span,
+.links a:focus-visible span { transform: translateX(6px); }
+
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.links .contact {
+  border-bottom: 2px solid var(--ink);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.footer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 28px;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+@media (max-width: 640px) {
+  .card { padding: max(48px, 10vh) 24px 40px; gap: 40px; }
+  .identity { gap: 24px; }
+  .portrait { width: 120px; }
+  .links { flex-basis: 100%; }
+  .links a { height: 48px; }
+  .footer { padding: 0 24px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a span { transition: none; }
+}
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.footer a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* Startbildschirm */
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Impressum */
+.legal {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 64px;
+}
+.legal .top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 16px;
+  transition: background .15s ease, color .15s ease;
+}
+.legal .top:hover,
+.legal .top:focus-visible { background: var(--ink); color: var(--bg); }
+.legal-title {
+  margin: 40px 0 40px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 56px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.legal h3 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+.legal p { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+.legal p a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .legal { padding: 48px 24px 48px; }
+}
