@@ -1,0 +1,16 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; frame-ancestors 'none'",
+    "Strict-Transport-Security": "max-age=31536000"
+  },
+  "routes": [
+    { "route": "/img/*", "headers": { "Cache-Control": "public, max-age=604800" } },
+    { "route": "/styles.css", "headers": { "Cache-Control": "public, max-age=86400" } }
+  ],
+  "responseOverrides": {
+    "404": { "redirect": "/", "statusCode": 302 }
+  }
+}
