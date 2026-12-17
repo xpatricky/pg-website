@@ -17,9 +17,7 @@
   }
 
   var initial = stored();
-  if (initial !== "light" && initial !== "dark") {
-    initial = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  if (initial !== "light" && initial !== "dark") initial = "dark"; // Dark Mode ist Standard
   apply(initial);
 
   document.addEventListener("DOMContentLoaded", function () {

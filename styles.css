@@ -11,8 +11,9 @@
   color-scheme: light;
 }
 
-/* Dark Mode: dunkles Grau statt Schwarz, helles Beige als Schrift */
-:root[data-theme="dark"] {
+/* Dark Mode ist Standard: dunkles Grau statt Schwarz, helles Beige als Schrift.
+   Hell nur, wenn jemand den Schalter auf hell gestellt hat. */
+:root:not([data-theme="light"]) {
   --bg: #262422;
   --ink: #ede3d1;
   --muted: #cbc1ae;
@@ -21,18 +22,6 @@
   --slot: #34312d;
   --accent: #e5783c;
   color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #262422;
-    --ink: #ede3d1;
-    --muted: #cbc1ae;
-    --subtle: #a89f90;
-    --line: #4a4540;
-    --slot: #34312d;
-    --accent: #e5783c;
-    color-scheme: dark;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -249,8 +238,8 @@ h1 {
 .theme-toggle:hover { color: var(--ink); border-color: var(--ink); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+:root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 
 @media (max-width: 640px) {
   .theme-toggle { top: 14px; right: 14px; }
