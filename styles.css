@@ -107,7 +107,9 @@ h1 {
   border-bottom: 1px solid var(--line);
   font-size: 18px;
   font-weight: 400;
+  color: var(--muted);
 }
+.links a:hover { color: var(--ink); }
 
 .links a span { transition: transform .15s ease; }
 .links a:hover span,
@@ -196,3 +198,9 @@ h1 {
 @media (max-width: 640px) {
   .legal { padding: 48px 24px 48px; }
 }
+
+.legal + .legal { border-top: 1px solid var(--line); }
+.legal .legal-date { margin-top: 32px; font-size: 14px; color: var(--subtle); }
+.footer { gap: 8px 10px; }
+.footer > * + *::before { content: "·"; content: "·" / ""; margin-right: 10px; color: var(--subtle); }
+.footer a::before { display: inline-block; text-decoration: none; }
